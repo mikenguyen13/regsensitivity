@@ -18,6 +18,7 @@
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Docs](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://mikenguyen13.github.io/regsensitivity/)
+[![CRAN Task View: Causal Inference](https://img.shields.io/badge/CRAN%20Task%20View-CausalInference-blue.svg)](https://CRAN.R-project.org/view=CausalInference)
 [![Last commit](https://img.shields.io/github/last-commit/mikenguyen13/regsensitivity)](https://github.com/mikenguyen13/regsensitivity/commits/main)
 [![Issues](https://img.shields.io/github/issues/mikenguyen13/regsensitivity)](https://github.com/mikenguyen13/regsensitivity/issues)
 [![Code of Conduct](https://img.shields.io/badge/contributor%20covenant-2.1-4baaaa.svg)](https://github.com/mikenguyen13/regsensitivity/blob/main/CODE_OF_CONDUCT.md)
@@ -42,6 +43,10 @@ traces the breakdown frontier in either direction (`direction = "rybar"`);
 takes Assumption A6 in its two-sided form (`clow`); and absorbs
 high-dimensional fixed effects (`fe = ~ firm + year`) without building
 dummy columns.
+
+The package is listed in the
+[CRAN Task View: Causal Inference](https://CRAN.R-project.org/view=CausalInference),
+under sensitivity analyses.
 
 ## Installation
 

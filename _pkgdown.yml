@@ -39,6 +39,9 @@ home:
     variable bias in R, allowing the controls themselves to be endogenous
     (Diegert, Masten and Poirier), with Oster's delta and Masten-Poirier
     bounds, bootstrap intervals, plots, and a Stata crosswalk.
+  links:
+    - text: "CRAN Task View: Causal Inference"
+      href: https://CRAN.R-project.org/view=CausalInference
   sidebar:
     structure: [ai, links, license, community, citation, authors, dev]
     components:
