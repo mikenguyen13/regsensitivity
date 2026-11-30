@@ -26,6 +26,10 @@ direction (`direction = "rybar"`); takes Assumption A6 in its two-sided
 form (`clow`); and absorbs high-dimensional fixed effects
 (`fe = ~ firm + year`) without building dummy columns.
 
+The package is listed in the [CRAN Task View: Causal
+Inference](https://CRAN.R-project.org/view=CausalInference), under
+sensitivity analyses.
+
 ## Installation
 
 ``` r
