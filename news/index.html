@@ -83,6 +83,11 @@
 <li><p>The bootstrap removes the fixed effects again in every replicate, because the group means change with each resample.</p></li>
 </ul></div>
 <div class="section level3">
+<h3 id="bounds-with-finite-rybar-and-cbar--development-version">Bounds with finite <code>rybar</code> and <code>cbar = 0</code>
+<a class="anchor" aria-label="anchor" href="#bounds-with-finite-rybar-and-cbar--development-version"></a></h3>
+<ul><li>With <code>rybar</code> finite and <code>cbar = 0</code> the identified set was reflected around the medium-regression coefficient, because the sign of the deviation was read the wrong way round. The set is not symmetric in this regime, so both ends were off, as were the breakdown points computed from them. They now agree with the limit of the <code>cbar &gt; 0</code> results. Results with <code>rybar = Inf</code> or <code>cbar &gt; 0</code> do not change.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="oster-results-no-longer-depend-on-the-units-of-the-data-development-version">Oster results no longer depend on the units of the data<a class="anchor" aria-label="anchor" href="#oster-results-no-longer-depend-on-the-units-of-the-data-development-version"></a></h3>
 <ul><li><p>The Oster (2019) identified set, its bound version, and the sign-change breakdown point solve polynomials whose roots were found with absolute tolerances. With an outcome measured in small units (around 1e-6 of the treatment’s scale) every coefficient fell below the cut-off and the identified set came back empty, printed as <code>NA</code>. With an outcome in large units (around 1e6) the roots were so large that rounding in their imaginary parts exceeded the cut-off, and they were discarded as complex. The polynomials are now solved in units of sd(y) / sd(x), so rescaling <code>y</code> or <code>x</code> rescales every Oster result exactly. Data on ordinary scales, including the bundled <code>bfg2020</code>, give the same numbers as before. A new test checks the results at five combinations of units.</p></li>
 <li><p>The step that removes the spurious root of the Oster cubic had an absolute floor on its tolerance for the same reason, and could drop a genuine root of small-scale data. It is now relative.</p></li>
