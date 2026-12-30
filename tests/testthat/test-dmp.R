@@ -53,6 +53,44 @@ test_that("DMP rybar-finite, cbar=0 closed form runs and is finite", {
     expect_lt(idset$bmin, idset$bmax)
 })
 
+test_that("DMP rybar-finite, cbar=0 bounds sit on the rybar restriction", {
+    set.seed(1)
+    n <- 500
+    w1 <- rnorm(n)
+    w2 <- 0.5 * w1 + rnorm(n)
+    x <- 0.5 * w1 - 0.3 * w2 + rnorm(n)
+    y <- x + 0.8 * w1 + 0.4 * w2 + rnorm(n)
+    d <- data.frame(y, x, w1, w2)
+    rx <- 0.5
+    ry <- 0.5
+    set_at <- function(cbar) {
+        regsen_bounds(y ~ x + w1 + w2, d, rxbar = rx, rybar = ry,
+                      cbar = cbar)$results
+    }
+    idset <- set_at(0)
+
+    # Rebuild the long outcome equation from the covariances of the data. With
+    # cbar = 0 the omitted variable W2 (variance one) is uncorrelated with W1,
+    # and rxbar puts cov(X, W2) at rx * ||cov(W1, X)|| in the W1 metric.
+    V <- cov(d)
+    W <- c("w1", "w2")
+    size <- function(v) sqrt(drop(t(v) %*% V[W, W] %*% v))
+    z <- rx * size(solve(V[W, W], V[W, "x"]))
+    impact_ratio <- function(beta) {
+        g <- solve(rbind(cbind(V[W, W], 0), c(V["x", W], z)),
+                   c(V["y", W] - beta * V["x", W],
+                     V["y", "x"] - beta * V["x", "x"]))
+        abs(unname(g[3])) / size(g[1:2])
+    }
+    expect_equal(impact_ratio(idset$bmin), ry, tolerance = 1e-8)
+    expect_equal(impact_ratio(idset$bmax), ry, tolerance = 1e-8)
+
+    # ... and the closed form is the limit of the cbar > 0 regime.
+    near <- set_at(1e-7)
+    expect_equal(idset$bmin, near$bmin, tolerance = 1e-5)
+    expect_equal(idset$bmax, near$bmax, tolerance = 1e-5)
+})
+
 test_that("DMP rybar-finite, cbar>0 DIRECT produces sensible bounds", {
     inp <- regsensitivity:::build_dgp_inputs(
         bfg_formula(), bfg(), compare = bfg_compare())

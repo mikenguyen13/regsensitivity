@@ -222,9 +222,12 @@ beta_bounds_ryfinite_cbar_eq0 <- function(sp, s) {
 
     if (!any(is.na(dev_bounds)) &&
         !(identical(dev_bounds, c(NEG_INF, POS_INF)))) {
+        # The deviation is beta_med - beta, as in the cbar > 0 regime, and its
+        # range is not symmetric around zero: the largest deviation gives the
+        # lower end of the identified set.
         lo <- min(c(dev_bounds_1, dev_bounds_2), na.rm = TRUE)
         hi <- max(c(dev_bounds_1, dev_bounds_2), na.rm = TRUE)
-        c(lo + s$beta_med, hi + s$beta_med)
+        c(s$beta_med - hi, s$beta_med - lo)
     } else {
         c(NEG_INF, POS_INF)
     }
