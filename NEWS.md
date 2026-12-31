@@ -1,4 +1,16 @@
-# regsensitivity (development version)
+# regsensitivity 0.4.0
+
+## Correction: bounds with finite `rybar` and `cbar = 0`
+
+* With `rybar` finite and `cbar = 0` the identified set was reflected around
+  the medium-regression coefficient, because the sign of the deviation was
+  read the wrong way round. The set is not symmetric in this regime, so both
+  ends were off, as were the breakdown points computed from them. They now
+  agree with the limit of the `cbar > 0` results. Results with `rybar = Inf`
+  or `cbar > 0`, which include the defaults, do not change. Rerun any
+  analysis that set `cbar = 0` together with a finite `rybar`. The Stata
+  package uses the same formula, so R and Stata now differ in this case
+  (#10).
 
 ## Fixed effects
 
@@ -20,15 +32,6 @@
 
 * The bootstrap removes the fixed effects again in every replicate,
   because the group means change with each resample.
-
-## Bounds with finite `rybar` and `cbar = 0`
-
-* With `rybar` finite and `cbar = 0` the identified set was reflected around
-  the medium-regression coefficient, because the sign of the deviation was
-  read the wrong way round. The set is not symmetric in this regime, so both
-  ends were off, as were the breakdown points computed from them. They now
-  agree with the limit of the `cbar > 0` results. Results with `rybar = Inf`
-  or `cbar > 0` do not change.
 
 ## Oster results no longer depend on the units of the data
 
