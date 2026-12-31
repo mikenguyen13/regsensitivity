@@ -100,6 +100,12 @@ which is `seq(0, 1, 0.2)`. And Stata stores results in `e()` matrices
 retrieved with matrix subscripts; here the results are already a data
 frame, so `as.data.frame(res)` gives you the same content directly.
 
+There is also one case where the numbers differ on purpose. With
+`cbar = 0` and a finite `rybar`, the Stata code adds the deviation to the
+medium-regression coefficient where its own `cbar > 0` code subtracts it.
+Since version 0.4.0 the R package subtracts it in both cases, so its
+bounds at `cbar = 0` are the limit of the bounds as `cbar` falls to zero.
+
 ## The Stata vignette, translated
 
 ### Default summary

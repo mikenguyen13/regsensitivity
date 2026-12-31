@@ -2,29 +2,15 @@
 
 ## Update
 
-This update fixes the ERROR that 0.3.0, published on 3 November, shows
-on r-release-macos-x86_64 and r-oldrel-macos-x86_64.
+This update corrects wrong results. With a finite `rybar` and `cbar = 0`,
+version 0.3.1 returned an identified set reflected around the
+medium-regression coefficient, so the bounds and the breakdown points
+computed from them were off. A user reported the error and sent the fix.
+A new test compares the bounds with the restrictions that define them.
 
-The failing test checks a consistency property of the rybar breakdown
-frontier: at a frontier point, the lower bound of the identified set
-should sit at the hypothesis, 0. Both quantities come from numerical
-solves. The frontier is a root found to 1e-4 in rybar, the bound changes
-by about 6 per unit of rybar there, and each global optimization is
-accurate to about 3e-4, so the two can differ by roughly 1e-3. The test
-allowed exactly 1e-3. On the Intel macOS machines the gap came to
-0.0010, just outside; elsewhere it is below 1e-5. The test now allows
-5e-3. A second test that compared a result of the same global search
-at 1e-6 now compares at 1e-3.
-
-The update also adds input checks: a treatment or outcome with no
-variation once the controls are partialled out, a formula without a
-single numeric outcome, infinite values, a
-`subset` that does not fit the data, and a cluster bootstrap with a
-single cluster or missing cluster ids are now errors with a plain
-message. None of this changes any result on valid data.
-
-This update comes two weeks after 0.3.0. Its purpose is to clear a
-check failure on CRAN's own machines.
+The update also makes the Oster results independent of the units of the
+data, adds a `fe` argument that absorbs fixed effects, and adds
+`regsen_control()`, which sets the budget of the global optimizer.
 
 ## Reverse dependencies
 
@@ -32,25 +18,23 @@ There are none.
 
 ## Test environments
 
-* local macOS 26.6.2 (Apple M4), R 4.5.2
-* win-builder, R-devel and R-release
-* GitHub Actions: macOS 15 Intel (x86_64), alongside the platforms below
+* local Windows 11, R 4.4.3
+* GitHub Actions: macOS-latest (R-release), macOS 15 Intel (R-release),
+  windows-latest (R-release), and ubuntu-latest under R-devel, R-release
+  and R-oldrel-1
 * Intel MKL and ATLAS BLAS (R-hub containers on GitHub Actions)
-
-The package is also checked by GitHub Actions on macOS-latest
-(R-release), windows-latest (R-release), and ubuntu-latest under
-R-devel, R-release and R-oldrel-1.
 
 ## R CMD check results
 
-`R CMD check --as-cran` on the built tarball:
+`R CMD check --as-cran` on the built tarball, local Windows 11:
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 2 notes
 
-* "checking HTML version of manual: Skipping checking HTML validation:
-  'tidy' doesn't look like recent enough HTML Tidy." The `tidy` shipped
-  with macOS is too old to run the validation. The PDF manual builds
-  without a warning.
+* "checking CRAN incoming feasibility": the ORCID iD and its URL are listed
+  as possibly invalid because orcid.org answers automated requests with
+  status 403. The iD resolves through the ORCID public API.
+* "checking for future file timestamps: unable to verify current time".
+  The time service could not be reached from the local machine.
 
 ## Check time
 

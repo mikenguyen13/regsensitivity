@@ -144,8 +144,8 @@ Copy-pasteable forms below.
 @Manual{regsensitivity,
     title  = {regsensitivity: Regression Sensitivity Analysis for Omitted Variable Bias},
     author = {Mike Nguyen},
-    year   = {2026},
-    note   = {R package version 0.3.1},
+    year   = {2027},
+    note   = {R package version 0.4.0},
     url    = {https://github.com/mikenguyen13/regsensitivity}
 }
 ```
@@ -156,24 +156,24 @@ Copy-pasteable forms below.
 TY  - COMP
 TI  - regsensitivity: Regression Sensitivity Analysis for Omitted Variable Bias
 AU  - Nguyen, Mike
-PY  - 2026
+PY  - 2027
 PB  - GitHub
-ET  - 0.3.1
+ET  - 0.4.0
 UR  - https://github.com/mikenguyen13/regsensitivity
 ER  -
 ```
 
 ### APA 7
 
-> Nguyen, M. (2026). *regsensitivity: Regression sensitivity analysis for omitted variable bias* (Version 0.3.1) \[R package\]. <https://github.com/mikenguyen13/regsensitivity>
+> Nguyen, M. (2027). *regsensitivity: Regression sensitivity analysis for omitted variable bias* (Version 0.4.0) \[R package\]. <https://github.com/mikenguyen13/regsensitivity>
 
 ### MLA 9
 
-> Nguyen, Mike. *regsensitivity: Regression Sensitivity Analysis for Omitted Variable Bias*. Version 0.3.1, 2026. <https://github.com/mikenguyen13/regsensitivity>.
+> Nguyen, Mike. *regsensitivity: Regression Sensitivity Analysis for Omitted Variable Bias*. Version 0.4.0, 2027. <https://github.com/mikenguyen13/regsensitivity>.
 
 ### Chicago (author-date)
 
-> Nguyen, Mike. 2026. “regsensitivity: Regression Sensitivity Analysis for Omitted Variable Bias.” R package version 0.3.1. <https://github.com/mikenguyen13/regsensitivity>.
+> Nguyen, Mike. 2027. “regsensitivity: Regression Sensitivity Analysis for Omitted Variable Bias.” R package version 0.4.0. <https://github.com/mikenguyen13/regsensitivity>.
 
 ### Machine-readable
 
